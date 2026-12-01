@@ -73,23 +73,21 @@ class ConfigurationContextSpec {
 }
 
 /**
- * Remembers [external events][externalEventClasses] dispatched to it.
+ * Remembers the events dispatched to it.
+ *
+ * [ConfigurationContext] emits its events in a context of its own. The dispatcher gets
+ * them because [EventDispatcher.takesEventsOfOtherContexts] returns `true` by default.
  */
 private class RecordingDispatcher : EventDispatcher {
 
     val receivedEvents = mutableListOf<EventMessage>()
 
-    override fun messageClasses(): ImmutableSet<EventClass> = externalEventClasses()
+    override fun messageClasses(): ImmutableSet<EventClass> = EventClass.setOf(
+        SettingsFileDiscovered::class.java
+    )
 
     override fun dispatch(envelope: EventEnvelope): DispatchOutcome {
         receivedEvents.add(envelope.message())
         return successfulOutcome(envelope.messageId())
     }
-
-    override fun externalEventClasses(): ImmutableSet<EventClass> = EventClass.setOf(
-        SettingsFileDiscovered::class.java
-    )
-
-    override fun domesticEventClasses(): ImmutableSet<EventClass> =
-        EventClass.emptySet()
 }
