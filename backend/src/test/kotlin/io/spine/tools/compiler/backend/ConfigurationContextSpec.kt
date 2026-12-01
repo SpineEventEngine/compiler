@@ -75,9 +75,8 @@ class ConfigurationContextSpec {
 /**
  * Remembers the events dispatched to it.
  *
- * The dispatcher gets the events that the [ConfigurationContext] emits, though it belongs
- * to another context, as [EventDispatcher.takesEventsOfOtherContexts] returns `true`
- * by default.
+ * [ConfigurationContext] emits its events in a context of its own. The dispatcher gets
+ * them because [EventDispatcher.takesEventsOfOtherContexts] returns `true` by default.
  */
 private class RecordingDispatcher : EventDispatcher {
 

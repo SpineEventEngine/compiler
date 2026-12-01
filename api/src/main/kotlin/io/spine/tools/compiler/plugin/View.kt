@@ -52,7 +52,9 @@ import kotlin.reflect.KClass
  * The `(entity)` option ensures that is the case.
  *
  * The state of a view is constructed based on events, which are produced either by
- * the Protobuf Compiler or by a [Reaction].
+ * the Protobuf Compiler or by a [Reaction]. A view subscribes to the events of both
+ * in the same way. See the whole list of the Protobuf Compiler events
+ * in `spine/compiler/events.proto`.
  *
  * To listen to the events, define single parameter methods annotated with
  * [@Subscribe][io.spine.core.Subscribe]. In these methods, change the state of the view via
@@ -61,10 +63,6 @@ import kotlin.reflect.KClass
  * We recommend using `internal` access for the subscriber methods in Kotlin and package-private —
  * in Java. The methods are not `private`, as they are invoked by the framework, and not `public`,
  * as they must not be called directly.
- *
- * A view takes the events of the Protobuf Compiler and those of reactions alike,
- * with no annotation on the event parameter. See the whole list of the Protobuf Compiler
- * events in `spine/compiler/events.proto`.
  *
  * Example:
  * ```

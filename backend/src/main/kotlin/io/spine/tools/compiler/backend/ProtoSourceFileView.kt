@@ -46,7 +46,7 @@ internal class ProtoSourceFileView
     }
 
     @Subscribe
-    fun on(e: ServiceDiscovered) = alter{
+    fun on(e: ServiceDiscovered) = alter {
         putService(e.service.typeUrl, e.service)
     }
 }

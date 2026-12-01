@@ -46,9 +46,9 @@ import io.spine.tools.compiler.type.TypeSystem
  * }
  * ```
  *
- * A reaction takes the events of the Protobuf Compiler and those of other reactions alike,
- * with no annotation on the event parameter. See the whole list of the Protobuf Compiler
- * events in `spine/compiler/events.proto`.
+ * A reaction takes the events of the Protobuf Compiler and those of other reactions
+ * in the same way. See the whole list of the Protobuf Compiler events
+ * in `spine/compiler/events.proto`.
  *
  * One reaction only accepts one kind of events. Declaring multiple methods with
  * the [@React][io.spine.server.event.React] annotation causes a runtime error.
