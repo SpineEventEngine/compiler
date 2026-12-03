@@ -1,27 +1,15 @@
 /*
- * Copyright 2025, TeamDev. All rights reserved.
+ * Copyright 2026 CodeMatters, Lda.
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+ * except in compliance with the License. You may obtain a copy of the License at
  *
  * https://www.apache.org/licenses/LICENSE-2.0
  *
- * Redistribution and use in source and/or binary forms, with or without
- * modification, must retain the above copyright notice and the following
- * disclaimer.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ * either express or implied. See the License for the specific language governing permissions
+ * and limitations under the License.
  */
 
 package io.spine.tools.compiler.ast
@@ -54,9 +42,9 @@ internal class OptionExtsSpec {
             options.named("type_url_prefix").run {
                 doc.leadingComment shouldContain "We use type URL prefix"
                 span.run {
-                    startLine shouldBe 34
+                    startLine shouldBe 22
                     startColumn shouldBe 1
-                    endLine shouldBe 34
+                    endLine shouldBe 22
                     endColumn shouldBe 44
                 }
             }
@@ -64,9 +52,9 @@ internal class OptionExtsSpec {
             options.named("java_package").run {
                 doc.leadingComment shouldContain "The preferred package"
                 span.run {
-                    startLine shouldBe 37
+                    startLine shouldBe 25
                     startColumn shouldBe 1
-                    endLine shouldBe 37
+                    endLine shouldBe 25
                     endColumn shouldBe 59
                 }
             }
@@ -82,9 +70,9 @@ internal class OptionExtsSpec {
                 doc.trailingComment shouldContain "A trailing comment for the option."
 
                 span.run {
-                    startLine shouldBe 55
+                    startLine shouldBe 43
                     startColumn shouldBe 5
-                    endLine shouldBe 55
+                    endLine shouldBe 43
                     endColumn shouldBe 31
                 }
             }
@@ -94,9 +82,9 @@ internal class OptionExtsSpec {
                 doc.trailingComment shouldContain "Another trailing comment."
 
                 span.run {
-                    startLine shouldBe 59
+                    startLine shouldBe 47
                     startColumn shouldBe 5
-                    endLine shouldBe 62
+                    endLine shouldBe 50
                     endColumn shouldBe 7
                 }
             }
@@ -110,9 +98,9 @@ internal class OptionExtsSpec {
             options.named("required").run {
                 doc.leadingComment.shouldBeEmpty()
                 span .run {
-                    startLine shouldBe 67
+                    startLine shouldBe 55
                     startColumn shouldBe 9
-                    endLine shouldBe 67
+                    endLine shouldBe 55
                     endColumn shouldBe 26
                 }
             }
@@ -128,9 +116,9 @@ internal class OptionExtsSpec {
                 doc.trailingComment shouldContain "The trailing comment for the `oneof` option."
 
                 span.run {
-                    startLine shouldBe 104
+                    startLine shouldBe 92
                     startColumn shouldBe 9
-                    endLine shouldBe 104
+                    endLine shouldBe 92
                     endColumn shouldBe 46
                 }
             }
@@ -144,8 +132,8 @@ internal class OptionExtsSpec {
             options.named("deprecated").run {
                 doc.leadingComment shouldContain "A standard enum option."
                 span.run {
-                    startLine shouldBe 74
-                    endLine shouldBe 74
+                    startLine shouldBe 62
+                    endLine shouldBe 62
                     startColumn shouldBe 9
                     endColumn shouldBe 35
                 }
@@ -161,8 +149,8 @@ internal class OptionExtsSpec {
                 // Enum item docs are not available from descriptors.
                 doc.leadingComment.shouldBeEmpty()
                 span.run {
-                    startLine shouldBe 81
-                    endLine shouldBe 81
+                    startLine shouldBe 69
+                    endLine shouldBe 69
                     startColumn shouldBe 13
                     endColumn shouldBe 31
                 }
@@ -179,9 +167,9 @@ internal class OptionExtsSpec {
                 doc.trailingComment shouldContain "Trailing comment for the standard option."
 
                 span.run {
-                    startLine shouldBe 122
+                    startLine shouldBe 110
                     startColumn shouldBe 5
-                    endLine shouldBe 122
+                    endLine shouldBe 110
                     endColumn shouldBe 31
                 }
             }
@@ -199,9 +187,9 @@ internal class OptionExtsSpec {
                 doc.trailingComment shouldContain "Trailing comment for the standard method option."
 
                 span.run {
-                    startLine shouldBe 132
+                    startLine shouldBe 120
                     startColumn shouldBe 9
-                    endLine shouldBe 132
+                    endLine shouldBe 120
                     endColumn shouldBe 47
                 }
             }
