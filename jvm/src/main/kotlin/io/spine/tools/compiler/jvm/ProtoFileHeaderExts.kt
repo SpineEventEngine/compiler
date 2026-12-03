@@ -33,6 +33,9 @@ import com.google.protobuf.StringValue
 import io.spine.tools.compiler.ast.ProtoFileHeader
 import io.spine.tools.compiler.ast.find
 import io.spine.tools.compiler.ast.nameWithoutExtension
+import io.spine.tools.compiler.jvm.JavaFileOptionNames.JAVA_MULTIPLE_FILES
+import io.spine.tools.compiler.jvm.JavaFileOptionNames.JAVA_OUTER_CLASSNAME
+import io.spine.tools.compiler.jvm.JavaFileOptionNames.JAVA_PACKAGE
 import io.spine.string.camelCase
 
 /**
@@ -42,7 +45,7 @@ import io.spine.string.camelCase
  *         Otherwise, returns the package name of the file.
  */
 public fun ProtoFileHeader.javaPackage(): String =
-    optionList.find("java_package", StringValue::class.java)
+    optionList.find(JAVA_PACKAGE, StringValue::class.java)
         ?.value
         ?: packageName
 
@@ -50,7 +53,7 @@ public fun ProtoFileHeader.javaPackage(): String =
  * Obtains a value of the `java_multiple_files` option set for this file.
  */
 public fun ProtoFileHeader.javaMultipleFiles(): Boolean =
-    optionList.find("java_multiple_files", BoolValue::class.java)
+    optionList.find(JAVA_MULTIPLE_FILES, BoolValue::class.java)
         ?.value
         ?: false
 
@@ -62,6 +65,6 @@ public fun ProtoFileHeader.javaMultipleFiles(): Boolean =
  *         returned, according to Protobuf conventions for Java.
  */
 public fun ProtoFileHeader.javaOuterClassName(): String =
-    optionList.find("java_outer_classname", StringValue::class.java)
+    optionList.find(JAVA_OUTER_CLASSNAME, StringValue::class.java)
         ?.value
         ?: nameWithoutExtension().camelCase()

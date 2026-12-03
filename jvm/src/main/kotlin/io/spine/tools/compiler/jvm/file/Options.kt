@@ -32,6 +32,9 @@ import io.spine.tools.compiler.ast.Option
 import io.spine.tools.compiler.ast.TypeInstances.boolean
 import io.spine.tools.compiler.ast.TypeInstances.string
 import io.spine.tools.compiler.ast.option
+import io.spine.tools.compiler.jvm.JavaFileOptionNames.JAVA_MULTIPLE_FILES
+import io.spine.tools.compiler.jvm.JavaFileOptionNames.JAVA_OUTER_CLASSNAME
+import io.spine.tools.compiler.jvm.JavaFileOptionNames.JAVA_PACKAGE
 import io.spine.tools.compiler.value.pack
 import io.spine.tools.compiler.value.packedTrue
 
@@ -39,7 +42,7 @@ import io.spine.tools.compiler.value.packedTrue
  * The option to instruct `protoc` to generate multiple Java files.
  */
 public val javaMultipleFiles: Option = option {
-    name = "java_multiple_files"
+    name = JAVA_MULTIPLE_FILES
     type = boolean
     value = packedTrue
 }
@@ -49,7 +52,7 @@ public val javaMultipleFiles: Option = option {
  * for the generated code.
  */
 public fun javaPackage(name: String): Option = option {
-    this.name = "java_package"
+    this.name = JAVA_PACKAGE
     type = string
     value = name.pack()
 }
@@ -58,7 +61,7 @@ public fun javaPackage(name: String): Option = option {
  * Obtains the option to set the [name] of the outer Java class.
  */
 public fun javaOuterClassName(name: String): Option = option {
-    this.name = "java_outer_classname"
+    this.name = JAVA_OUTER_CLASSNAME
     type = string
     value = name.pack()
 }
