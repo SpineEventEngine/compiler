@@ -26,7 +26,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
-@DisplayName("`ProtoFileHeader` extensions for Java should")
+@DisplayName("Java-specific `ProtoFileHeader` extensions should")
 internal class ProtoFileHeaderExtsSpec {
 
     @Nested inner class
