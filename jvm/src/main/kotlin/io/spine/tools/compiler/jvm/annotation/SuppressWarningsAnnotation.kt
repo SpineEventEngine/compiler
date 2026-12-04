@@ -39,9 +39,10 @@ public class SuppressWarningsAnnotation :
         /**
          * The warnings suppressed when no specific warnings are configured.
          *
-         * Generated code may refer to deprecated types declared in other files.
-         * For example, the outer class of a file with `java_multiple_files` may refer to
-         * deprecated messages declared in the same file. Users cannot fix such warnings.
+         * Generated code may refer to deprecated types declared in other top-level classes.
+         * For example, with `java_multiple_files`, each message of a proto file becomes
+         * a separate top-level class, and the outer class of that file may refer to
+         * the deprecated messages. Users cannot fix such warnings.
          *
          * The value is `"deprecation"` rather than a catch-all like `"all"`:
          * `javac` has no catch-all key and ignores any `@SuppressWarnings` value
