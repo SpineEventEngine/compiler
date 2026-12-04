@@ -1,27 +1,15 @@
 /*
- * Copyright 2025, TeamDev. All rights reserved.
+ * Copyright 2026 CodeMatters, Lda.
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+ * except in compliance with the License. You may obtain a copy of the License at
  *
  * https://www.apache.org/licenses/LICENSE-2.0
  *
- * Redistribution and use in source and/or binary forms, with or without
- * modification, must retain the above copyright notice and the following
- * disclaimer.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ * either express or implied. See the License for the specific language governing permissions
+ * and limitations under the License.
  */
 
 package io.spine.tools.compiler.jvm.annotation
@@ -33,9 +21,9 @@ import io.spine.tools.code.Java
 /**
  * Suppresses warnings in the generated code.
  *
- * If no configuration is provided to the Compiler, suppresses all the warnings with `"ALL"`.
- * Otherwise, parses the config as a [SuppressionSettings] and suppresses only
- * the specified warnings.
+ * If no configuration is provided to the Compiler, suppresses deprecation warnings
+ * (see [DEFAULT_WARNINGS]). Otherwise, parses the config as a [SuppressionSettings]
+ * and suppresses only the specified warnings.
  *
  * Warnings in the generated code do no good for the user, as they cannot be
  * fixed without changing the code generation logic.
@@ -47,7 +35,20 @@ public class SuppressWarningsAnnotation :
     TypeAnnotation<SuppressWarnings>(SuppressWarnings::class.java) {
 
     public companion object {
-        public val ALL_WARNINGS: List<String> = listOf("ALL")
+
+        /**
+         * The warnings suppressed when no specific warnings are configured.
+         *
+         * Generated code may refer to deprecated types declared in other top-level classes.
+         * For example, with `java_multiple_files`, each message of a proto file becomes
+         * a separate top-level class, and the outer class of that file may refer to
+         * the deprecated messages. Users cannot fix such warnings.
+         *
+         * The value is `"deprecation"` rather than a catch-all like `"all"`:
+         * `javac` has no catch-all key and ignores any `@SuppressWarnings` value
+         * that is not one of its lint categories.
+         */
+        public val DEFAULT_WARNINGS: List<String> = listOf("deprecation")
     }
 
     override fun renderAnnotationArguments(file: SourceFile<Java>): String = "{${warningList()}}"
@@ -56,12 +57,12 @@ public class SuppressWarningsAnnotation :
      * Obtains the code for suppressing warnings.
      *
      * If [SuppressionSettings] are not available, or the list of warnings is empty,
-     * the method assumes [ALL_WARNINGS] are to be suppressed.
+     * the method assumes [DEFAULT_WARNINGS] are to be suppressed.
      *
      * If settings are given, the method takes the list of warnings from the instance,
      * removing single- or double quotes that could be in the values
      *
-     * **NOTE**: [ALL_WARNINGS] are assumed to avoid the case of working with
+     * **NOTE**: [DEFAULT_WARNINGS] are assumed to avoid the case of working with
      * a default instance of [SuppressionSettings] (e.g., when it was loaded from a file).
      * We assume that the user did not intend to suppress an empty list of warnings,
      * if [SuppressionSettings] instance was added to the Compiler settings
@@ -69,11 +70,11 @@ public class SuppressWarningsAnnotation :
      */
     private fun warningList(): String {
         val warnings = if (!settingsAvailable()) {
-            ALL_WARNINGS
+            DEFAULT_WARNINGS
         } else {
             val configured = loadSettings<SuppressionSettings>().warnings.valueList
             if (configured.isEmpty()) {
-                ALL_WARNINGS
+                DEFAULT_WARNINGS
             } else {
                 val withQuotesStripped = configured.map {
                     it.replace("\"", "").replace("\'", "")
