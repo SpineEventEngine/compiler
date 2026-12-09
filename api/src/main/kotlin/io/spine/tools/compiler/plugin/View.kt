@@ -126,19 +126,22 @@ public open class ViewRepository<I : Any, V : View<I, S, *>, S : ProjectionState
  * Adds a [View] by its class to the bounded context with the default
  * instance of [ViewRepository].
  *
- * The function is not named `add` on purpose. `BoundedContextBuilder` adds entity
- * classes via `add` with a plain repository, which does not route events by their first
- * field as [ViewRepository] does. Kotlin prefers a member function to an extension,
- * so such a member would silently take over a view extension named `add`.
+ * Do not use `BoundedContextBuilder.add()` for views. It registers a view with a default
+ * repository, which routes events by their producer ID and falls back to the first field.
+ * [ViewRepository] routes them by the first field only.
+ *
+ * The function is not named `add` because Kotlin prefers a member function to an extension:
+ * a member `add()` accepting a `KClass` of an entity would silently bypass a view extension
+ * of the same name.
  */
 public fun BoundedContextBuilder.addView(view: KClass<out View<*, *, *>>): BoundedContextBuilder =
     add(ViewRepository.default(view.java))
 
 /**
- * Adds a [View] by its class to the bounded context with the default
+ * Adds a [View] of type [V] to the bounded context with the default
  * instance of [ViewRepository].
  *
- * See the overload accepting a `KClass` for why the function is not named `add`.
+ * The function is named `addView` to match the overload accepting a `KClass`.
  */
 public inline fun <reified V: View<*, *, *>> BoundedContextBuilder.addView() {
     addView(V::class)
