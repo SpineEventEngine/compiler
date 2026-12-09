@@ -22,7 +22,6 @@ import io.spine.core.userId
 import io.spine.environment.DefaultMode
 import io.spine.server.Application
 import io.spine.server.BoundedContext
-import io.spine.server.BoundedContext.singleTenant
 import io.spine.server.BoundedContextBuilder
 import io.spine.server.ServerEnvironment
 import io.spine.server.application
@@ -113,7 +112,7 @@ public class CodeGenerationContext(
     public val context: BoundedContext
 
     init {
-        val builder = singleTenant("$NAME_PREFIX$pipelineId").apply {
+        val builder = BoundedContext.singleTenant("$NAME_PREFIX$pipelineId").apply {
             addView<ProtoSourceFileView>()
             addView<DependencyView>()
             addView<InsertionPointsView>()
