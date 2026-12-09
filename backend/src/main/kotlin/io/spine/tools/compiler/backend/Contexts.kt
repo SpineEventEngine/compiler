@@ -22,7 +22,6 @@ import io.spine.core.userId
 import io.spine.environment.DefaultMode
 import io.spine.server.Application
 import io.spine.server.BoundedContext
-import io.spine.server.BoundedContext.singleTenant
 import io.spine.server.BoundedContextBuilder
 import io.spine.server.ServerEnvironment
 import io.spine.server.application
@@ -35,7 +34,7 @@ import io.spine.server.serverEnvironment
 import io.spine.server.storage.memory.InMemoryStorageFactory
 import io.spine.server.transport.memory.InMemoryTransportFactory
 import io.spine.tools.compiler.context.CodegenContext
-import io.spine.tools.compiler.plugin.add
+import io.spine.tools.compiler.plugin.addView
 import io.spine.tools.compiler.protobuf.ProtoFileList
 import io.spine.tools.compiler.type.TypeSystem
 import kotlin.reflect.jvm.jvmName
@@ -113,11 +112,11 @@ public class CodeGenerationContext(
     public val context: BoundedContext
 
     init {
-        val builder = singleTenant("$NAME_PREFIX$pipelineId").apply {
-            add<ProtoSourceFileView>()
-            add<DependencyView>()
-            add<InsertionPointsView>()
-            add<SettingsView>()
+        val builder = BoundedContext.singleTenant("$NAME_PREFIX$pipelineId").apply {
+            addView<ProtoSourceFileView>()
+            addView<DependencyView>()
+            addView<InsertionPointsView>()
+            addView<SettingsView>()
         }
         builder.setup()
         val thirdParties = listOf(
