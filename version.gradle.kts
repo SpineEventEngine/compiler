@@ -18,7 +18,7 @@
  * This version is also used by integration test projects.
  * E.g. see `tests/consumer/build.gradle.kts`.
  */
-private val compilerVersion = "2.0.0-SNAPSHOT.101"
+private val compilerVersion = "2.0.0-SNAPSHOT.102"
 extra.set("compilerVersion", compilerVersion)
 
 /**
