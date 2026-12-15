@@ -105,6 +105,24 @@ internal class ProtoDeclarationSpec {
     }
 
     @Test
+    fun `have the same qualified name as its builder`() {
+        val type = typeName {
+            packageName = "acme.example"
+            nestingTypeName.add("Outer")
+            simpleName = "Inner"
+        }
+        val service = serviceName {
+            packageName = "acme.example"
+            simpleName = "Greeter"
+        }
+
+        type.qualifiedName shouldBe "acme.example.Outer.Inner"
+        type.toBuilder().qualifiedName shouldBe type.qualifiedName
+        service.qualifiedName shouldBe "acme.example.Greeter"
+        service.toBuilder().qualifiedName shouldBe service.qualifiedName
+    }
+
+    @Test
     fun `find an option by its type`() {
         val type = Tractor.getDescriptor().toMessageType()
 

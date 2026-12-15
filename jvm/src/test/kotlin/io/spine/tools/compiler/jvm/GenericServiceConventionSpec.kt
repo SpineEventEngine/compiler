@@ -26,8 +26,11 @@
 
 package io.spine.tools.compiler.jvm
 
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import io.kotest.matchers.string.shouldContain
+import io.spine.tools.compiler.ast.copy
 import io.spine.tools.compiler.test.TypesTestEnv.serviceNameMultiple
 import io.spine.tools.compiler.test.TypesTestEnv.typeSystem
 import org.junit.jupiter.api.DisplayName
@@ -46,5 +49,15 @@ internal class GenericServiceConventionSpec {
         val expectedClassName = "dev.acme.example.${serviceNameMultiple.simpleName}"
         cls.binary shouldBe expectedClassName
         path shouldBe expectedClassName.toSourcePath()
+    }
+
+    @Test
+    fun `report the qualified name of an unknown service`() {
+        val convention = GenericServiceConvention(typeSystem)
+        val unknown = serviceNameMultiple.copy { simpleName = "Unknown" }
+        val exception = shouldThrow<IllegalStateException> {
+            convention.declarationFor(unknown)
+        }
+        exception.message shouldContain "`${unknown.qualifiedName}`"
     }
 }
