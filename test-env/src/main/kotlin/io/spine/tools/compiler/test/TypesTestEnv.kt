@@ -30,6 +30,7 @@ import com.google.protobuf.BoolValue
 import com.google.protobuf.DescriptorProtos.FileOptions.JAVA_MULTIPLE_FILES_FIELD_NUMBER
 import com.google.protobuf.DescriptorProtos.FileOptions.JAVA_OUTER_CLASSNAME_FIELD_NUMBER
 import com.google.protobuf.DescriptorProtos.FileOptions.JAVA_PACKAGE_FIELD_NUMBER
+import io.spine.protobuf.AnyPacker.TYPE_URL_PREFIX
 import io.spine.protobuf.pack
 import io.spine.tools.compiler.ast.EnumConstant
 import io.spine.tools.compiler.ast.EnumType
@@ -108,12 +109,12 @@ public object TypesTestEnv {
     public val messageTypeName: TypeName = typeName {
         packageName = multipleFilesHeader.packageName
         simpleName = "Foo"
-        typeUrlPrefix = "type.spine.io"
+        typeUrlPrefix = TYPE_URL_PREFIX
     }
     public val rejectionTypeName: TypeName = typeName {
         packageName = rejectionsProtoHeader.packageName
         simpleName = "CannotDrawCartoon"
-        typeUrlPrefix = "type.spine.io"
+        typeUrlPrefix = TYPE_URL_PREFIX
     }
     private val stringFieldType = fieldType {
         primitive = TYPE_STRING
@@ -162,12 +163,12 @@ public object TypesTestEnv {
     public val serviceNameMultiple: ServiceName = serviceName {
         simpleName = "ServiceFromSourceWithMultipleFilesTrue"
         packageName = "multiple.file.sample"
-        typeUrlPrefix = "service.spine.io"
+        typeUrlPrefix = TYPE_URL_PREFIX
     }
     public val serviceNameSingle: ServiceName = serviceName {
         simpleName = "ServiceFromSourceWithMultipleFilesFalse"
         packageName = "single.file.sample"
-        typeUrlPrefix = "service.spine.io"
+        typeUrlPrefix = TYPE_URL_PREFIX
     }
     public val serviceFromMultiple: Service = service {
         file = protoSourceMultiple

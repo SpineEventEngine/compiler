@@ -134,10 +134,10 @@ internal class OptionsSpec {
         val field = DiceRoll.getDescriptor().fields[0].toField()
 
         val min = field.optionList.find("min")!!
-        min.value.typeUrl shouldBe "type.spine.io/MinOption"
+        min.value.typeUrl shouldBe "p/MinOption"
 
         val max = field.optionList.find("max")!!
-        max.value.typeUrl shouldBe "type.spine.io/MaxOption"
+        max.value.typeUrl shouldBe "p/MaxOption"
     }
 
     @Test

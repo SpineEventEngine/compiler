@@ -26,11 +26,10 @@
 package io.spine.tools.compiler.ast
 
 import com.google.protobuf.Message
+import com.google.protobuf.kotlin.isA
 import io.spine.annotation.GeneratedMixin
 import io.spine.annotation.Internal
-import io.spine.protobuf.defaultInstance
 import io.spine.string.simply
-import io.spine.type.typeName
 
 /**
  * A high-level Protobuf declaration, such as a message, an enum, or a service.
@@ -84,12 +83,8 @@ public interface TypeDeclaration : ProtoDeclaration
  * @return the option or `null` if there is no option with such a type applied to this declaration.
  * @see ProtoDeclaration.option
  */
-public inline fun <reified T : Message> ProtoDeclaration.findOption(): Option? {
-    val typeUrl = T::class.java.defaultInstance.typeName.toUrl().value()
-    return optionList.find { opt ->
-        opt.value.typeUrl == typeUrl
-    }
-}
+public inline fun <reified T : Message> ProtoDeclaration.findOption(): Option? =
+    optionList.find { it.value.isA<T>() }
 
 /**
  * Obtains the option with the given type [T] applied to this Protobuf declaration.

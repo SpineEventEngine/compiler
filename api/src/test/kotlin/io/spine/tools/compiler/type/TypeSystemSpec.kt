@@ -32,6 +32,7 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 import io.spine.tools.compiler.ast.EnumType
 import io.spine.tools.compiler.ast.MessageType
 import io.spine.tools.compiler.ast.Service
+import io.spine.tools.compiler.ast.copy
 import io.spine.tools.compiler.ast.serviceName
 import io.spine.tools.compiler.ast.typeName
 import io.spine.tools.compiler.test.TypesTestEnv.enumTypeName
@@ -81,6 +82,18 @@ class TypeSystemSpec {
         fun `service by name`() {
             val (service, _) = typeSystem.findService(serviceNameMultiple)!!
             service.shouldBeInstanceOf<Service>()
+        }
+
+        @Test
+        fun `declarations ignoring the type URL prefix`() {
+            val prefix = "type.example.org"
+
+            typeSystem.findMessage(messageTypeName.copy { typeUrlPrefix = prefix }) shouldBe
+                    typeSystem.findMessage(messageTypeName)!!
+            typeSystem.findEnum(enumTypeName.copy { typeUrlPrefix = prefix }) shouldBe
+                    typeSystem.findEnum(enumTypeName)!!
+            typeSystem.findService(serviceNameMultiple.copy { typeUrlPrefix = prefix }) shouldBe
+                    typeSystem.findService(serviceNameMultiple)!!
         }
     }
 

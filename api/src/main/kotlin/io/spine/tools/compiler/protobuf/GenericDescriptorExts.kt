@@ -32,7 +32,7 @@ import com.google.protobuf.Descriptors.FileDescriptor
 import com.google.protobuf.Descriptors.GenericDescriptor
 import com.google.protobuf.Descriptors.ServiceDescriptor
 import io.spine.type.KnownTypes
-import io.spine.type.TypeUrl
+import io.spine.type.TypeName
 
 /**
  * Obtains the version of this descriptor with source line information loaded from
@@ -54,9 +54,8 @@ internal fun GenericDescriptor.withSourceLines(): GenericDescriptor {
     if (this is FileDescriptor) {
         return withLines()
     }
-    val typeUrl = TypeUrl.ofTypeOrService(this)
-    return if (KnownTypes.instance().contains(typeUrl)) {
-        val typeName = typeUrl.typeName()
+    val typeName = TypeName.of(fullName)
+    return if (KnownTypes.instance().contains(typeName)) {
         typeName.genericDescriptor()
     } else {
         this

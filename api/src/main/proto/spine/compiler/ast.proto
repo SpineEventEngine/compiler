@@ -71,6 +71,9 @@ message TypeName {
     // A type URL has the following structure: "<type URL prefix>/<package>.<short name>".
     // For more info, please see the definition of `google.protobuf.Any.type_url`.
     //
+    // The prefix does not identify the type. Two names that differ only in the prefix
+    // refer to the same type.
+    //
     // Must not include a trailing slash ("/").
     //
     string type_url_prefix = 4 [(pattern).regex = "^.*[^/]$"];
@@ -414,6 +417,9 @@ message ServiceName {
     //
     // A type URL has the following structure: "<type URL prefix>/<package>.<short name>".
     // For more info, see the definition of `google.protobuf.Any.type_url`.
+    //
+    // The prefix does not identify the type. Two names that differ only in the prefix
+    // refer to the same type.
     //
     // Must not include a trailing slash ("/").
     //

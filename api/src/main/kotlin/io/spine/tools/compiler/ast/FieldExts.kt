@@ -30,11 +30,10 @@ package io.spine.tools.compiler.ast
 
 import com.google.protobuf.GeneratedMessage.GeneratedExtension
 import com.google.protobuf.Message
-import io.spine.protobuf.defaultInstance
+import com.google.protobuf.kotlin.isA
 import io.spine.tools.compiler.type.TypeSystem
 import io.spine.string.camelCase
 import io.spine.string.simply
-import io.spine.type.typeName
 import java.io.File
 
 /**
@@ -134,13 +133,8 @@ public val Field.ref: FieldRef
  * @return the option or `null` if there is no option with such a type applied to the field.
  * @see Field.option
  */
-public inline fun <reified T : Message> Field.findOption(): T? {
-    val typeUrl = T::class.java.defaultInstance.typeName.toUrl().value()
-    val option = optionList.find { opt ->
-        opt.value.typeUrl == typeUrl
-    }
-    return option?.unpack()
-}
+public inline fun <reified T : Message> Field.findOption(): T? =
+    optionList.find { it.value.isA<T>() }?.unpack()
 
 /**
  * Obtains the option with the given type [T] applied to this [Field].

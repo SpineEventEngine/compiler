@@ -28,7 +28,7 @@ package io.spine.tools.compiler.protobuf
 
 import com.google.protobuf.DescriptorProtos.FileDescriptorProto
 import com.google.protobuf.Descriptors.FileDescriptor
-import io.spine.option.OptionsProto
+import io.spine.protobuf.AnyPacker
 import io.spine.tools.compiler.ast.EnumType
 import io.spine.tools.compiler.ast.File
 import io.spine.tools.compiler.ast.MessageType
@@ -55,21 +55,18 @@ public fun FileDescriptor.syntaxVersion(): SyntaxVersion =
     }
 
 /**
- * Obtains type URL prefix declared in the file.
+ * Obtains the prefix of the URLs of the types declared in the file.
  *
- * If there is no `type_url_prefix` option declared in the file, assumes that
- * the prefix is `"type.googleapis.com"`, as it's the convention used by Google Protobuf
- * Java implementation for packing `com.google.protobuf.Any` instances.
+ * The prefix is the same for all files. The `type_url_prefix` option is ignored because
+ * a Protobuf type is identified by its fully qualified name, whatever the prefix is.
  */
+@Deprecated(
+    message = "The prefix does not depend on the file.",
+    ReplaceWith("AnyPacker.TYPE_URL_PREFIX", "io.spine.protobuf.AnyPacker")
+)
+@Suppress("UnusedReceiverParameter") // Kept for compatibility.
 public val FileDescriptor.typeUrlPrefix: String
-    get() {
-        val customTypeUrl = options.getExtension(OptionsProto.typeUrlPrefix)
-        return if (customTypeUrl.isNullOrBlank()) {
-            "type.googleapis.com"
-        } else {
-            customTypeUrl
-        }
-    }
+    get() = AnyPacker.TYPE_URL_PREFIX
 
 /**
  * Obtains a number of imports declared in the proto file represented by this [FileDescriptor].

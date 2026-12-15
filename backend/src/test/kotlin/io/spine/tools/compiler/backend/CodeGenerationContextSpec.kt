@@ -188,7 +188,7 @@ class CodeGenerationContextSpec {
                 .shouldNotBeNull()
 
             val types = actual.typeMap
-            val typeName = "type.spine.io/spine.compiler.test.Journey"
+            val typeName = "p/spine.compiler.test.Journey"
             types shouldContainKey typeName
             val journeyType = types[typeName]!!
             journeyType.name.typeUrl shouldBe typeName
