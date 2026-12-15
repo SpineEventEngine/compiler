@@ -29,7 +29,6 @@ package io.spine.tools.compiler.protobuf
 import com.google.protobuf.Descriptors.Descriptor
 import com.google.protobuf.Descriptors.FieldDescriptor
 import com.google.protobuf.Descriptors.FileDescriptor
-import io.spine.protobuf.AnyPacker
 import io.spine.tools.compiler.ast.Field
 import io.spine.tools.compiler.ast.MessageType
 import io.spine.tools.compiler.ast.Type
@@ -128,7 +127,6 @@ internal fun buildTypeName(
     val typeName = TypeName.newBuilder()
         .setSimpleName(simpleName)
         .setPackageName(file.`package`)
-        .setTypeUrlPrefix(AnyPacker.TYPE_URL_PREFIX)
     if (nestingNames.isNotEmpty()) {
         typeName.addAllNestingTypeName(nestingNames)
     }

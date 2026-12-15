@@ -28,7 +28,6 @@ package io.spine.tools.compiler.protobuf
 
 import com.google.protobuf.DescriptorProtos.FileDescriptorProto
 import com.google.protobuf.Descriptors.FileDescriptor
-import io.spine.protobuf.AnyPacker
 import io.spine.tools.compiler.ast.EnumType
 import io.spine.tools.compiler.ast.File
 import io.spine.tools.compiler.ast.MessageType
@@ -53,20 +52,6 @@ public fun FileDescriptor.syntaxVersion(): SyntaxVersion =
         "proto3" -> PROTO3
         else -> PROTO2
     }
-
-/**
- * Obtains the prefix of the URLs of the types declared in the file.
- *
- * The prefix is the same for all files. The `type_url_prefix` option is ignored because
- * a Protobuf type is identified by its fully qualified name, whatever the prefix is.
- */
-@Deprecated(
-    message = "Please use `AnyPacker.TYPE_URL_PREFIX` instead.",
-    replaceWith = ReplaceWith("AnyPacker.TYPE_URL_PREFIX", "io.spine.protobuf.AnyPacker")
-)
-@Suppress("UnusedReceiverParameter") // Kept for compatibility.
-public val FileDescriptor.typeUrlPrefix: String
-    get() = AnyPacker.TYPE_URL_PREFIX
 
 /**
  * Obtains a number of imports declared in the proto file represented by this [FileDescriptor].
@@ -117,15 +102,15 @@ public fun FileDescriptor.toPbSourceFile(): ProtobufSourceFile {
         file = path
         header = toHeader()
         with(definitions) {
-            type.putAll(messageTypes().associateByUrl())
-            enumType.putAll(enumTypes().associateByUrl())
-            service.putAll(services().associateByUrl())
+            type.putAll(messageTypes().associateByName())
+            enumType.putAll(enumTypes().associateByName())
+            service.putAll(services().associateByName())
         }
     }
 }
 
-private fun <T : ProtoDeclaration> Sequence<T>.associateByUrl() =
-    associateBy { it.name.typeUrl }
+private fun <T : ProtoDeclaration> Sequence<T>.associateByName() =
+    associateBy { it.qualifiedName }
 
 /**
  * A factory of Protobuf definitions of a single `.proto` file.

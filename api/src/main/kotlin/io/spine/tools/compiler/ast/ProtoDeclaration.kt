@@ -28,7 +28,6 @@ package io.spine.tools.compiler.ast
 import com.google.protobuf.Message
 import io.spine.annotation.GeneratedMixin
 import io.spine.annotation.Internal
-import io.spine.protobuf.AnyPacker
 import io.spine.protobuf.defaultInstance
 import io.spine.string.simply
 
@@ -45,21 +44,10 @@ public interface ProtoDeclaration : Message {
     public val name: ProtoDeclarationName
 
     /**
-     * Obtains the qualified name of this declaration, primarily for diagnostic messages.
+     * Obtains the fully qualified name of this declaration.
      */
     public val qualifiedName: String
-        get() = typeUrl.substringAfterLast(AnyPacker.TYPE_URL_SEPARATOR)
-
-    /**
-     * The type URL of the type.
-     *
-     * A type URL contains the type URL prefix and the qualified name of the type separated by
-     * the slash (`/`) symbol. See the docs of `google.protobuf.Any.type_url` for more info.
-     *
-     * The prefix does not identify the declaration. Please use the qualified name for comparison.
-     */
-    public val typeUrl: String
-        get() = name.typeUrl
+        get() = name.qualifiedName
 
     /**
      * Obtains a file in which the declaration is made.

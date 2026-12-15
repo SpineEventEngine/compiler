@@ -42,6 +42,7 @@ import com.google.protobuf.Descriptors.ServiceDescriptor
 import com.google.protobuf.GeneratedMessage.ExtendableMessage
 import com.google.protobuf.Message
 import io.spine.base.EventMessage
+import io.spine.tools.compiler.protobuf.name
 import io.spine.tools.compiler.protobuf.type
 import io.spine.option.OptionsProto
 import io.spine.protobuf.TypeConverter
@@ -112,9 +113,8 @@ public fun Iterable<Option>.find(optionName: String): Option? =
  */
 public inline fun <reified T : Message> Iterable<Option>.find(): T? {
     val cls = T::class.java
-    val typeName = cls.defaultInstance.descriptorForType.fullName
-    val found = filter { it.type.isMessage }
-        .firstOrNull { it.type.message.qualifiedName == typeName }
+    val typeName = cls.defaultInstance.descriptorForType.name()
+    val found = filter { it.type.isMessage }.firstOrNull { it.type.message == typeName }
     val result = found?.unpack<T>()
     return result
 }

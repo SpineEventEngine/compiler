@@ -32,10 +32,4 @@ package io.spine.tools.compiler.ast
  * Obtains a fully qualified name of a `ServiceName` or its builder.
  */
 public val ServiceNameOrBuilder.qualifiedName: String
-    get() {
-        val names = buildList<String> {
-            add(packageName)
-            add(simpleName)
-        }
-        return names.filter { it.isNotEmpty() }.joinToString(separator = ".")
-    }
+    get() = joinQualifiedName(packageName, emptyList(), simpleName)

@@ -32,11 +32,11 @@ import io.spine.base.FieldPath
 import io.spine.base.isNotNested
 import io.spine.base.root
 import io.spine.base.stepInto
-import io.spine.protobuf.AnyPacker
 import io.spine.tools.compiler.ast.EnumType
 import io.spine.tools.compiler.ast.Field
 import io.spine.tools.compiler.ast.MessageType
 import io.spine.tools.compiler.ast.ProtoDeclaration
+import io.spine.tools.compiler.ast.ProtoDeclarationName
 import io.spine.tools.compiler.ast.ProtoFileHeader
 import io.spine.tools.compiler.ast.ProtobufSourceFile
 import io.spine.tools.compiler.ast.Service
@@ -44,7 +44,6 @@ import io.spine.tools.compiler.ast.ServiceName
 import io.spine.tools.compiler.ast.TypeBase
 import io.spine.tools.compiler.ast.TypeName
 import io.spine.tools.compiler.ast.field
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.ast.toJava
 import io.spine.tools.compiler.ast.typeName
 import io.spine.tools.compiler.protobuf.ProtoFileList
@@ -55,9 +54,6 @@ import java.io.File
 /**
  * A collection of known Protobuf types.
  *
- * The types and services are looked up by their fully qualified names.
- * The prefixes of their type URLs are ignored.
- *
  * @property compiledProtoFiles The list of Protobuf files compiled by `protoc`.
  * @property definitions The result of parsing of files compiled by `protoc` and files they import.
  */
@@ -65,21 +61,17 @@ public class TypeSystem(
     public val compiledProtoFiles: ProtoFileList,
     private val definitions: Set<ProtobufSourceFile>
 ) {
-    private val messages by lazy { index { it.typeMap } }
-    private val enums by lazy { index { it.enumTypeMap } }
-    private val services by lazy { index { it.serviceMap } }
-
     /**
      * Looks up a message type by its name.
      */
     public fun findMessage(name: TypeName): Pair<MessageType, ProtoFileHeader>? =
-        messages[name.typeUrl.withoutPrefix()]
+        find(name) { it.typeMap }
 
     /**
      * Looks up an enum type by its name.
      */
     public fun findEnum(name: TypeName): Pair<EnumType, ProtoFileHeader>? =
-        enums[name.typeUrl.withoutPrefix()]
+        find(name) { it.enumTypeMap }
 
     /**
      * Looks up a message or enum type by its name.
@@ -91,28 +83,21 @@ public class TypeSystem(
      * Looks up a service by its name.
      */
     public fun findService(name: ServiceName): Pair<Service, ProtoFileHeader>? =
-        services[name.typeUrl.withoutPrefix()]
+        find(name) { it.serviceMap }
 
-    /**
-     * Maps the declarations selected from the [definitions] by their qualified names.
-     *
-     * If several files have a declaration with the same name, the first one is taken.
-     */
-    private fun <T : ProtoDeclaration> index(
-        selector: (ProtobufSourceFile) -> Map<String, T>
-    ): Map<String, Pair<T, ProtoFileHeader>> = buildMap {
-        definitions.forEach { file ->
-            selector(file).forEach { (typeUrl, declaration) ->
-                putIfAbsent(typeUrl.withoutPrefix(), declaration to file.header)
-            }
+    private fun <T> find(
+        name: ProtoDeclarationName,
+        mapSelector: (ProtobufSourceFile) -> Map<String, T>
+    ): Pair<T, ProtoFileHeader>? {
+        val qualifiedName = name.qualifiedName
+        val file = definitions.find {
+            mapSelector(it).containsKey(qualifiedName)
         }
+        val types = file?.let(mapSelector)
+        val type = types?.get(qualifiedName)
+        return if (type != null) type to file.header else null
     }
 }
-
-/**
- * Obtains the qualified name of a type from its URL.
- */
-private fun String.withoutPrefix(): String = substringAfterLast(AnyPacker.TYPE_URL_SEPARATOR)
 
 /**
  * Obtains an absolute path of the proto file in which the given declaration is made.

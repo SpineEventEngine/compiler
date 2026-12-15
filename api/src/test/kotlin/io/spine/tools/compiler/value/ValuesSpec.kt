@@ -34,7 +34,6 @@ import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.maps.shouldHaveKey
 import io.kotest.matchers.shouldBe
 import io.spine.base.Time
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.given.value.Suit
 import io.spine.tools.compiler.given.value.allScalars
 import io.spine.tools.compiler.given.value.pip

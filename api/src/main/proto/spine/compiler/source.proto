@@ -55,7 +55,7 @@ message ProtobufSourceFile {
 
     // All the message types in this source file.
     //
-    // The keys are the type URLs of the message types.
+    // The keys are the fully qualified names of the message types.
     //
     // This map includes both top-level and nested definitions.
     //
@@ -63,7 +63,7 @@ message ProtobufSourceFile {
 
     // All the enum types in this source file.
     //
-    // The keys are the type URLs of the enum types.
+    // The keys are the fully qualified names of the enum types.
     //
     // This map includes both top-level and nested definitions.
     //
@@ -71,7 +71,7 @@ message ProtobufSourceFile {
 
     // All the services declared in this source file.
     //
-    // The keys are the type URLs of the services.
+    // The keys are the fully qualified names of the services.
     //
     map<string, Service> service = 5 [(distinct) = true];
 }

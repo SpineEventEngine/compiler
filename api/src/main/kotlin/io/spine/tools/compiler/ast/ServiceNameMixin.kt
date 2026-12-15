@@ -36,6 +36,6 @@ import io.spine.annotation.Internal
 public interface ServiceNameMixin : ProtoDeclarationName,
     ServiceNameOrBuilder {
 
-    override val typeUrl: String
-        get() = "$typeUrlPrefix/$packageName.$simpleName"
+    override val qualifiedName: String
+        get() = joinQualifiedName(packageName, emptyList(), simpleName)
 }

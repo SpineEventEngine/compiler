@@ -30,7 +30,6 @@ import com.google.protobuf.BoolValue
 import com.google.protobuf.DescriptorProtos.FileOptions.JAVA_MULTIPLE_FILES_FIELD_NUMBER
 import com.google.protobuf.DescriptorProtos.FileOptions.JAVA_OUTER_CLASSNAME_FIELD_NUMBER
 import com.google.protobuf.DescriptorProtos.FileOptions.JAVA_PACKAGE_FIELD_NUMBER
-import io.spine.protobuf.AnyPacker.TYPE_URL_PREFIX
 import io.spine.protobuf.pack
 import io.spine.tools.compiler.ast.EnumConstant
 import io.spine.tools.compiler.ast.EnumType
@@ -109,12 +108,10 @@ public object TypesTestEnv {
     public val messageTypeName: TypeName = typeName {
         packageName = multipleFilesHeader.packageName
         simpleName = "Foo"
-        typeUrlPrefix = TYPE_URL_PREFIX
     }
     public val rejectionTypeName: TypeName = typeName {
         packageName = rejectionsProtoHeader.packageName
         simpleName = "CannotDrawCartoon"
-        typeUrlPrefix = TYPE_URL_PREFIX
     }
     private val stringFieldType = fieldType {
         primitive = TYPE_STRING
@@ -141,7 +138,6 @@ public object TypesTestEnv {
     }
     public val enumTypeName: TypeName = typeName {
         packageName = multipleFilesHeader.packageName
-        typeUrlPrefix = messageTypeName.typeUrlPrefix
         simpleName = "Kind"
     }
     public val undefinedConstant: EnumConstant = enumConstant {
@@ -163,12 +159,10 @@ public object TypesTestEnv {
     public val serviceNameMultiple: ServiceName = serviceName {
         simpleName = "ServiceFromSourceWithMultipleFilesTrue"
         packageName = "multiple.file.sample"
-        typeUrlPrefix = TYPE_URL_PREFIX
     }
     public val serviceNameSingle: ServiceName = serviceName {
         simpleName = "ServiceFromSourceWithMultipleFilesFalse"
         packageName = "single.file.sample"
-        typeUrlPrefix = TYPE_URL_PREFIX
     }
     public val serviceFromMultiple: Service = service {
         file = protoSourceMultiple
@@ -182,19 +176,19 @@ public object TypesTestEnv {
         val multipleFilesProto = protobufSourceFile {
             file = protoSourceMultiple
             header = multipleFilesHeader
-            type.put(messageTypeName.typeUrl, messageType)
-            enumType.put(enumTypeName.typeUrl, TypesTestEnv.enumType)
-            service.put(serviceNameMultiple.typeUrl, serviceFromMultiple)
+            type.put(messageTypeName.qualifiedName, messageType)
+            enumType.put(enumTypeName.qualifiedName, TypesTestEnv.enumType)
+            service.put(serviceNameMultiple.qualifiedName, serviceFromMultiple)
         }
         val singleFileProto = protobufSourceFile {
             file = protoSourceSingle
             header = singleFileHeader
-            service.put(serviceNameSingle.typeUrl, serviceFromSingle)
+            service.put(serviceNameSingle.qualifiedName, serviceFromSingle)
         }
         val rejections = protobufSourceFile {
             file = rejectionsFile
             header = rejectionsProtoHeader
-            type.put(rejectionTypeName.typeUrl, rejectionType)
+            type.put(rejectionTypeName.qualifiedName, rejectionType)
         }
         TypeSystem(
             ProtoFileList(listOf(

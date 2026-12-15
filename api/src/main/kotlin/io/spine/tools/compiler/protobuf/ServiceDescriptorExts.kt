@@ -27,7 +27,6 @@
 package io.spine.tools.compiler.protobuf
 
 import com.google.protobuf.Descriptors.ServiceDescriptor
-import io.spine.protobuf.AnyPacker
 import io.spine.tools.compiler.ast.Service
 import io.spine.tools.compiler.ast.ServiceName
 import io.spine.tools.compiler.ast.coordinates
@@ -40,7 +39,6 @@ import io.spine.tools.compiler.ast.options
  * Obtains the name of this service as a [ServiceName].
  */
 public fun ServiceDescriptor.name(): ServiceName = serviceName {
-    typeUrlPrefix = AnyPacker.TYPE_URL_PREFIX
     packageName = file.`package`
     simpleName = name
 }

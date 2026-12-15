@@ -36,6 +36,6 @@ import io.spine.annotation.Internal
 @GeneratedMixin
 public interface TypeNameMixin : ProtoDeclarationName, TypeNameOrBuilder {
 
-    override val typeUrl: String
-        get() = "$typeUrlPrefix/$qualifiedName"
+    override val qualifiedName: String
+        get() = joinQualifiedName(packageName, nestingTypeNameList, simpleName)
 }

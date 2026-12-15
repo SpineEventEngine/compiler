@@ -37,16 +37,16 @@ internal class ProtoSourceFileView
 
     @Subscribe
     fun on(e: TypeDiscovered) = alter {
-        putType(e.type.typeUrl, e.type)
+        putType(e.type.qualifiedName, e.type)
     }
 
     @Subscribe
     fun on(e: EnumDiscovered) = alter {
-        putEnumType(e.type.typeUrl, e.type)
+        putEnumType(e.type.qualifiedName, e.type)
     }
 
     @Subscribe
     fun on(e: ServiceDiscovered) = alter {
-        putService(e.service.typeUrl, e.service)
+        putService(e.service.qualifiedName, e.service)
     }
 }

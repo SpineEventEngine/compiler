@@ -45,14 +45,7 @@ public val TypeNameOrBuilder.isAny: Boolean
  * Obtains a fully qualified name of a `TypeName` or its builder.
  */
 public val TypeNameOrBuilder.qualifiedName: String
-    get() {
-        val names = buildList<String> {
-            add(packageName)
-            addAll(nestingTypeNameList)
-            add(simpleName)
-        }
-        return names.filter { it.isNotEmpty() }.joinToString(separator = ".")
-    }
+    get() = joinQualifiedName(packageName, nestingTypeNameList, simpleName)
 
 /**
  * Obtains a [MessageType] that corresponds to the message class

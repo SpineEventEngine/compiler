@@ -124,11 +124,9 @@ internal class FieldExtsSpec {
 
         @Test
         fun `ignoring the type URL prefix`() {
-            val prefix = "type.example.org"
             val minOption = field.option<MinOption>()
             val repacked = field.optionList.find("min").shouldNotBeNull().copy {
-                type = type.copy { message = message.copy { typeUrlPrefix = prefix } }
-                value = Any.pack(minOption, prefix)
+                value = Any.pack(minOption, "type.example.org")
             }
             val withRepacked = field.copy {
                 option.clear()

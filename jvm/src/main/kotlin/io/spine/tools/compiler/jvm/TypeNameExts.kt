@@ -30,7 +30,6 @@ package io.spine.tools.compiler.jvm
 
 import io.spine.tools.compiler.ast.ProtoFileHeader
 import io.spine.tools.compiler.ast.TypeName
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.type.TypeSystem
 import io.spine.string.simply
 import java.nio.file.Path

@@ -96,6 +96,15 @@ internal class ProtoDeclarationSpec {
     }
 
     @Test
+    fun `have a qualified name without a leading dot if there is no package`() {
+        val names = listOf<ProtoDeclarationName>(
+            typeName { simpleName = "Global" },
+            serviceName { simpleName = "Global" }
+        )
+        names.forEach { it.qualifiedName shouldBe "Global" }
+    }
+
+    @Test
     fun `find an option by its type`() {
         val type = Tractor.getDescriptor().toMessageType()
 
