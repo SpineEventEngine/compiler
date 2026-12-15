@@ -41,6 +41,8 @@ public interface ProtoDeclarationName : Message {
      *
      * A type URL contains the type URL prefix and the qualified name of the type separated by
      * the slash (`/`) symbol. See the docs of `google.protobuf.Any.type_url` for more info.
+     *
+     * The prefix does not identify the declaration. Please use the qualified name for comparison.
      */
     public val typeUrl: String
 }

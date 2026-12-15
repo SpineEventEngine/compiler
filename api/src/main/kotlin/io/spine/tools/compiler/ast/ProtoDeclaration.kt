@@ -26,9 +26,10 @@
 package io.spine.tools.compiler.ast
 
 import com.google.protobuf.Message
-import com.google.protobuf.kotlin.isA
 import io.spine.annotation.GeneratedMixin
 import io.spine.annotation.Internal
+import io.spine.protobuf.AnyPacker
+import io.spine.protobuf.defaultInstance
 import io.spine.string.simply
 
 /**
@@ -47,13 +48,15 @@ public interface ProtoDeclaration : Message {
      * Obtains the qualified name of this declaration, primarily for diagnostic messages.
      */
     public val qualifiedName: String
-        get() = typeUrl.substringAfterLast('/')
+        get() = typeUrl.substringAfterLast(AnyPacker.TYPE_URL_SEPARATOR)
 
     /**
      * The type URL of the type.
      *
      * A type URL contains the type URL prefix and the qualified name of the type separated by
      * the slash (`/`) symbol. See the docs of `google.protobuf.Any.type_url` for more info.
+     *
+     * The prefix does not identify the declaration. Please use the qualified name for comparison.
      */
     public val typeUrl: String
         get() = name.typeUrl
@@ -83,8 +86,10 @@ public interface TypeDeclaration : ProtoDeclaration
  * @return the option or `null` if there is no option with such a type applied to this declaration.
  * @see ProtoDeclaration.option
  */
-public inline fun <reified T : Message> ProtoDeclaration.findOption(): Option? =
-    optionList.find { it.value.isA<T>() }
+public inline fun <reified T : Message> ProtoDeclaration.findOption(): Option? {
+    val prototype = T::class.java.defaultInstance
+    return optionList.find { it.value.isSameTypeAs(prototype) }
+}
 
 /**
  * Obtains the option with the given type [T] applied to this Protobuf declaration.

@@ -61,8 +61,8 @@ public fun FileDescriptor.syntaxVersion(): SyntaxVersion =
  * a Protobuf type is identified by its fully qualified name, whatever the prefix is.
  */
 @Deprecated(
-    message = "The prefix does not depend on the file.",
-    ReplaceWith("AnyPacker.TYPE_URL_PREFIX", "io.spine.protobuf.AnyPacker")
+    message = "Please use `AnyPacker.TYPE_URL_PREFIX` instead.",
+    replaceWith = ReplaceWith("AnyPacker.TYPE_URL_PREFIX", "io.spine.protobuf.AnyPacker")
 )
 @Suppress("UnusedReceiverParameter") // Kept for compatibility.
 public val FileDescriptor.typeUrlPrefix: String

@@ -15,6 +15,7 @@
 package io.spine.tools.compiler.ast
 
 import com.google.protobuf.Any
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
@@ -116,21 +117,25 @@ internal class FieldExtsSpec {
 
         @Test
         fun `if it is applied`() {
-            field.findOption<MinOption>() shouldBe field.optionList.find("min")!!.unpack()
+            field.findOption<MinOption>() shouldBe
+                    field.optionList.find("min").shouldNotBeNull().unpack<MinOption>()
             field.findOption<PatternOption>() shouldBe null
         }
 
         @Test
         fun `ignoring the type URL prefix`() {
+            val prefix = "type.example.org"
             val minOption = field.option<MinOption>()
-            val repacked = field.optionList.find("min")!!.copy {
-                value = Any.pack(minOption, "type.example.org")
+            val repacked = field.optionList.find("min").shouldNotBeNull().copy {
+                type = type.copy { message = message.copy { typeUrlPrefix = prefix } }
+                value = Any.pack(minOption, prefix)
             }
             val withRepacked = field.copy {
                 option.clear()
                 option.add(repacked)
             }
             withRepacked.findOption<MinOption>() shouldBe minOption
+            withRepacked.optionList.find<MinOption>() shouldBe minOption
         }
     }
 }

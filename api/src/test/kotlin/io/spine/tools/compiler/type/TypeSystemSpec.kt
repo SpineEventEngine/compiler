@@ -26,6 +26,7 @@
 
 package io.spine.tools.compiler.type
 
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -89,11 +90,11 @@ class TypeSystemSpec {
             val prefix = "type.example.org"
 
             typeSystem.findMessage(messageTypeName.copy { typeUrlPrefix = prefix }) shouldBe
-                    typeSystem.findMessage(messageTypeName)!!
+                    typeSystem.findMessage(messageTypeName).shouldNotBeNull()
             typeSystem.findEnum(enumTypeName.copy { typeUrlPrefix = prefix }) shouldBe
-                    typeSystem.findEnum(enumTypeName)!!
+                    typeSystem.findEnum(enumTypeName).shouldNotBeNull()
             typeSystem.findService(serviceNameMultiple.copy { typeUrlPrefix = prefix }) shouldBe
-                    typeSystem.findService(serviceNameMultiple)!!
+                    typeSystem.findService(serviceNameMultiple).shouldNotBeNull()
         }
     }
 
