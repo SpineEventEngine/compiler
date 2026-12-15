@@ -30,6 +30,9 @@ package io.spine.tools.compiler.ast
 
 /**
  * Obtains a fully qualified name of a `ServiceName` or its builder.
+ *
+ * A built `ServiceName` has its own property with this name, so this extension serves the builders.
+ * It is also called by the plugins compiled before that property was introduced.
  */
 public val ServiceNameOrBuilder.qualifiedName: String
     get() = joinQualifiedName(packageName, emptyList(), simpleName)
