@@ -39,13 +39,13 @@ internal class OptionExtsSpec {
             val file = OptionExtsSpecProto.getDescriptor()
             val options = file.options()
 
-            options.named("type_url_prefix").run {
-                doc.leadingComment shouldContain "We use type URL prefix"
+            options.named("beta_all").run {
+                doc.leadingComment shouldContain "This is a custom file option."
                 span.run {
                     startLine shouldBe 22
                     startColumn shouldBe 1
                     endLine shouldBe 22
-                    endColumn shouldBe 44
+                    endColumn shouldBe 26
                 }
             }
 

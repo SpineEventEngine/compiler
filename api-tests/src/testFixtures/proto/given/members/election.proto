@@ -30,7 +30,6 @@ package given.members;
 
 import "spine/options.proto";
 
-option (type_url_prefix) = "type.spine.io";
 option java_package = "io.spine.tools.compiler.given.members";
 option java_outer_classname = "ElectionProto";
 option java_multiple_files = true;

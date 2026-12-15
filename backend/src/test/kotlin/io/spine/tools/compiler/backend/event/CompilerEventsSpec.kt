@@ -140,10 +140,10 @@ class CompilerEventsSpec {
 
         @Test
         fun `for custom file option`() {
-            val event = events.findTypeUrlPrefixEvent()
+            val event = events.findBetaAllEvent()
 
             event shouldNotBe null
-            event.option<StringValue>().value shouldBe "type.spine.io"
+            event.option<BoolValue>().value shouldBe true
         }
 
         @Test
@@ -321,8 +321,8 @@ private inline fun <reified T : Message> FieldOptionDiscovered?.option() : T {
     return this!!.option.value.unpack(T::class.java)
 }
 
-private fun List<EventMessage>.findTypeUrlPrefixEvent(): FileOptionDiscovered? = find {
-    it is FileOptionDiscovered && it.option.number == OptionsProto.TYPE_URL_PREFIX_FIELD_NUMBER
+private fun List<EventMessage>.findBetaAllEvent(): FileOptionDiscovered? = find {
+    it is FileOptionDiscovered && it.option.number == OptionsProto.BETA_ALL_FIELD_NUMBER
 } as FileOptionDiscovered?
 
 private fun List<EventMessage>.findJavaPackageEvent(): FileOptionDiscovered? = find {

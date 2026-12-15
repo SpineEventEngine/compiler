@@ -94,9 +94,9 @@ internal class FieldExtsSpec {
         val field = Driver.getDescriptor().toMessageType().field("license_number")
         val span = field.span
         span.run {
-            startLine shouldBe 56
+            startLine shouldBe 55
             startColumn shouldBe 5
-            endLine shouldBe 56
+            endLine shouldBe 55
             endColumn shouldBe 51
         }
     }
