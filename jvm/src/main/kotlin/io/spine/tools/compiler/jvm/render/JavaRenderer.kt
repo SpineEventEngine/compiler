@@ -30,7 +30,6 @@ import io.spine.tools.compiler.ast.File
 import io.spine.tools.compiler.ast.MessageType
 import io.spine.tools.compiler.ast.ProtobufSourceFile
 import io.spine.tools.compiler.ast.TypeName
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.context.findHeader
 import io.spine.tools.compiler.jvm.ClassName
 import io.spine.tools.compiler.jvm.javaClassName

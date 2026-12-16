@@ -14,16 +14,21 @@
 
 package io.spine.tools.compiler.ast
 
+import com.google.protobuf.Any
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
 import io.spine.tools.compiler.ast.PrimitiveType.TYPE_STRING
 import io.spine.tools.compiler.ast.given.Driver
 import io.spine.tools.compiler.ast.given.Tractor
+import io.spine.tools.compiler.given.value.DiceRoll
 import io.spine.tools.compiler.given.value.Student
 import io.spine.tools.compiler.protobuf.toField
 import io.spine.tools.compiler.protobuf.toMessageType
+import io.spine.option.MinOption
 import io.spine.option.OptionsProto
+import io.spine.option.PatternOption
 import io.spine.protobuf.field
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -90,9 +95,9 @@ internal class FieldExtsSpec {
         val field = Driver.getDescriptor().toMessageType().field("license_number")
         val span = field.span
         span.run {
-            startLine shouldBe 56
+            startLine shouldBe 55
             startColumn shouldBe 5
-            endLine shouldBe 56
+            endLine shouldBe 55
             endColumn shouldBe 51
         }
     }
@@ -103,5 +108,32 @@ internal class FieldExtsSpec {
             .field(Student.ID_FIELD_NUMBER)!!
             .toField()
         field.findOption(OptionsProto.setOnce) shouldNotBe null
+    }
+
+    @Nested inner class
+    `find the option by its type` {
+
+        private val field = DiceRoll.getDescriptor().fields[0].toField()
+
+        @Test
+        fun `if it is applied`() {
+            field.findOption<MinOption>() shouldBe
+                    field.optionList.find("min").shouldNotBeNull().unpack<MinOption>()
+            field.findOption<PatternOption>() shouldBe null
+        }
+
+        @Test
+        fun `ignoring the type URL prefix`() {
+            val minOption = field.option<MinOption>()
+            val repacked = field.optionList.find("min").shouldNotBeNull().copy {
+                value = Any.pack(minOption, "type.example.org")
+            }
+            val withRepacked = field.copy {
+                option.clear()
+                option.add(repacked)
+            }
+            withRepacked.findOption<MinOption>() shouldBe minOption
+            withRepacked.optionList.find<MinOption>() shouldBe minOption
+        }
     }
 }

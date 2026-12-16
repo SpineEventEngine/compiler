@@ -44,7 +44,6 @@ import io.spine.tools.compiler.ast.ServiceName
 import io.spine.tools.compiler.ast.TypeBase
 import io.spine.tools.compiler.ast.TypeName
 import io.spine.tools.compiler.ast.field
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.ast.toJava
 import io.spine.tools.compiler.ast.typeName
 import io.spine.tools.compiler.protobuf.ProtoFileList
@@ -90,12 +89,12 @@ public class TypeSystem(
         name: ProtoDeclarationName,
         mapSelector: (ProtobufSourceFile) -> Map<String, T>
     ): Pair<T, ProtoFileHeader>? {
-        val typeUrl = name.typeUrl
+        val qualifiedName = name.qualifiedName
         val file = definitions.find {
-            mapSelector(it).containsKey(typeUrl)
+            mapSelector(it).containsKey(qualifiedName)
         }
         val types = file?.let(mapSelector)
-        val type = types?.get(typeUrl)
+        val type = types?.get(qualifiedName)
         return if (type != null) type to file.header else null
     }
 }

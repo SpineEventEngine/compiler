@@ -188,10 +188,10 @@ class CodeGenerationContextSpec {
                 .shouldNotBeNull()
 
             val types = actual.typeMap
-            val typeName = "type.spine.io/spine.compiler.test.Journey"
+            val typeName = "spine.compiler.test.Journey"
             types shouldContainKey typeName
             val journeyType = types[typeName]!!
-            journeyType.name.typeUrl shouldBe typeName
+            journeyType.qualifiedName shouldBe typeName
             journeyType.optionList should containExactly(option {
                 name = "beta_type"
                 number = BETA_TYPE_FIELD_NUMBER

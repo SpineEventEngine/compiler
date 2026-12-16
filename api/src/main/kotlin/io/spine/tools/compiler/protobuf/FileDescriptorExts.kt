@@ -28,7 +28,6 @@ package io.spine.tools.compiler.protobuf
 
 import com.google.protobuf.DescriptorProtos.FileDescriptorProto
 import com.google.protobuf.Descriptors.FileDescriptor
-import io.spine.option.OptionsProto
 import io.spine.tools.compiler.ast.EnumType
 import io.spine.tools.compiler.ast.File
 import io.spine.tools.compiler.ast.MessageType
@@ -52,23 +51,6 @@ public fun FileDescriptor.syntaxVersion(): SyntaxVersion =
         "proto2" -> PROTO2
         "proto3" -> PROTO3
         else -> PROTO2
-    }
-
-/**
- * Obtains type URL prefix declared in the file.
- *
- * If there is no `type_url_prefix` option declared in the file, assumes that
- * the prefix is `"type.googleapis.com"`, as it's the convention used by Google Protobuf
- * Java implementation for packing `com.google.protobuf.Any` instances.
- */
-public val FileDescriptor.typeUrlPrefix: String
-    get() {
-        val customTypeUrl = options.getExtension(OptionsProto.typeUrlPrefix)
-        return if (customTypeUrl.isNullOrBlank()) {
-            "type.googleapis.com"
-        } else {
-            customTypeUrl
-        }
     }
 
 /**
@@ -120,15 +102,15 @@ public fun FileDescriptor.toPbSourceFile(): ProtobufSourceFile {
         file = path
         header = toHeader()
         with(definitions) {
-            type.putAll(messageTypes().associateByUrl())
-            enumType.putAll(enumTypes().associateByUrl())
-            service.putAll(services().associateByUrl())
+            type.putAll(messageTypes().associateByName())
+            enumType.putAll(enumTypes().associateByName())
+            service.putAll(services().associateByName())
         }
     }
 }
 
-private fun <T : ProtoDeclaration> Sequence<T>.associateByUrl() =
-    associateBy { it.name.typeUrl }
+private fun <T : ProtoDeclaration> Sequence<T>.associateByName() =
+    associateBy { it.qualifiedName }
 
 /**
  * A factory of Protobuf definitions of a single `.proto` file.

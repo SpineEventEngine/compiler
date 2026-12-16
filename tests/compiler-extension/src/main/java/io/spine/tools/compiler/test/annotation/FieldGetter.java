@@ -58,7 +58,7 @@ final class FieldGetter implements NonRepeatingInsertionPoint {
     @NonNull
     @Override
     public String getLabel() {
-        return format("getter-for:%s.%s", field.getType().getTypeUrl(), field.getField().getValue());
+        return format("getter-for:%s.%s", field.getType().getQualifiedName(), field.getField().getValue());
     }
 
     @NonNull

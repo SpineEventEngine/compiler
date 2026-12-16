@@ -29,7 +29,6 @@ package options;
 
 import "spine/options.proto";
 
-option (type_url_prefix) = "type.earth.life";
 option java_package = "life.earth";
 option java_multiple_files = true;
 

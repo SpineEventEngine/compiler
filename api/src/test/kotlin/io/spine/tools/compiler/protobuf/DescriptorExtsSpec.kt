@@ -27,7 +27,6 @@
 package io.spine.tools.compiler.protobuf
 
 import io.kotest.matchers.shouldBe
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.test.TopLevelEnum
 import io.spine.tools.compiler.test.TopLevelMessage
 import io.spine.tools.compiler.test.TopLevelMessage.NestedEnum
@@ -82,7 +81,7 @@ internal class DescriptorExtsSpec {
         @Test
         fun `for a top-level message without a package`() {
             val name = GlobalMessage.getDescriptor().name()
-            name.typeUrl shouldBe "type.googleapis.com/GlobalMessage"
+            name.qualifiedName shouldBe "GlobalMessage"
         }
 
         @Test

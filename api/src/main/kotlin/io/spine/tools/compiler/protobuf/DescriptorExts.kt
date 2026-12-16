@@ -127,7 +127,6 @@ internal fun buildTypeName(
     val typeName = TypeName.newBuilder()
         .setSimpleName(simpleName)
         .setPackageName(file.`package`)
-        .setTypeUrlPrefix(file.typeUrlPrefix)
     if (nestingNames.isNotEmpty()) {
         typeName.addAllNestingTypeName(nestingNames)
     }

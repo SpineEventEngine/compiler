@@ -37,10 +37,24 @@ import io.spine.annotation.Internal
 public interface ProtoDeclarationName : Message {
 
     /**
-     * Prints this name as a type URL.
-     *
-     * A type URL contains the type URL prefix and the qualified name of the type separated by
-     * the slash (`/`) symbol. See the docs of `google.protobuf.Any.type_url` for more info.
+     * The fully qualified name, which identifies the declaration.
      */
-    public val typeUrl: String
+    public val qualifiedName: String
 }
+
+/**
+ * Joins the given parts of the name of a Protobuf declaration, skipping the empty ones.
+ *
+ * @param packageName The name of the package, or an empty string if there is no package.
+ * @param nestingNames The names of the types nesting the declaration, the outermost first.
+ * @param simpleName The short name of the declaration.
+ */
+internal fun joinQualifiedName(
+    packageName: String,
+    nestingNames: List<String>,
+    simpleName: String
+): String = buildList {
+    add(packageName)
+    addAll(nestingNames)
+    add(simpleName)
+}.filter { it.isNotEmpty() }.joinToString(separator = ".")

@@ -26,8 +26,11 @@
 
 package io.spine.tools.compiler.jvm
 
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import io.kotest.matchers.string.shouldContain
+import io.spine.tools.compiler.ast.copy
 import io.spine.tools.compiler.test.TypesTestEnv.enumTypeName
 import io.spine.tools.compiler.test.TypesTestEnv.messageTypeName
 import io.spine.tools.compiler.test.TypesTestEnv.typeSystem
@@ -58,5 +61,15 @@ internal class MessageOrEnumConventionSpec {
         val expectedClassName = "dev.acme.example.Kind"
         cls.canonical shouldBe expectedClassName
         path shouldBe expectedClassName.toSourcePath()
+    }
+
+    @Test
+    fun `report the qualified name of an unknown type`() {
+        val convention = MessageOrEnumConvention(typeSystem)
+        val unknown = messageTypeName.copy { simpleName = "Unknown" }
+        val exception = shouldThrow<IllegalStateException> {
+            convention.declarationFor(unknown)
+        }
+        exception.message shouldContain "`${unknown.qualifiedName}`"
     }
 }

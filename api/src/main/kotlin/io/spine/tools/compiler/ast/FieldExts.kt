@@ -34,7 +34,6 @@ import io.spine.protobuf.defaultInstance
 import io.spine.tools.compiler.type.TypeSystem
 import io.spine.string.camelCase
 import io.spine.string.simply
-import io.spine.type.typeName
 import java.io.File
 
 /**
@@ -135,11 +134,8 @@ public val Field.ref: FieldRef
  * @see Field.option
  */
 public inline fun <reified T : Message> Field.findOption(): T? {
-    val typeUrl = T::class.java.defaultInstance.typeName.toUrl().value()
-    val option = optionList.find { opt ->
-        opt.value.typeUrl == typeUrl
-    }
-    return option?.unpack()
+    val prototype = T::class.java.defaultInstance
+    return optionList.find { it.value.isSameTypeAs(prototype) }?.unpack()
 }
 
 /**

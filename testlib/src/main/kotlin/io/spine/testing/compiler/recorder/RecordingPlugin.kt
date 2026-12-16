@@ -24,7 +24,6 @@ import io.spine.tools.code.Java
 import io.spine.tools.compiler.ast.event.EnumEntered
 import io.spine.tools.compiler.ast.event.ServiceEntered
 import io.spine.tools.compiler.ast.event.TypeEntered
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.context.CodegenContext
 import io.spine.tools.compiler.plugin.Plugin
 import io.spine.tools.compiler.plugin.View

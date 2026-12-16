@@ -39,7 +39,6 @@ import io.spine.tools.compiler.ast.options
  * Obtains the name of this service as a [ServiceName].
  */
 public fun ServiceDescriptor.name(): ServiceName = serviceName {
-    typeUrlPrefix = file.typeUrlPrefix
     packageName = file.`package`
     simpleName = name
 }

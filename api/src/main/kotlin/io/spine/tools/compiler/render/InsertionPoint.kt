@@ -28,7 +28,6 @@ package io.spine.tools.compiler.render
 
 import io.spine.logging.WithLogging
 import io.spine.tools.compiler.ast.TypeName
-import io.spine.tools.compiler.ast.qualifiedName
 
 /**
  * A point is a source file, where more code may be inserted.

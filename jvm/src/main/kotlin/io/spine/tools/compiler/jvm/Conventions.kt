@@ -63,7 +63,7 @@ public class MessageOrEnumConvention(ts: TypeSystem) :
         val found = typeSystem.findMessageOrEnum(name)
         val header = found?.second
         check(header != null) {
-            "Unable to locate a header for the proto type `${name.typeUrl}`."
+            "Unable to locate a header for the proto type `${name.qualifiedName}`."
         }
         val cls = if (found.first is MessageType) {
             name.javaClassName(accordingTo = header)
@@ -107,7 +107,7 @@ public abstract class AbstractServiceConvention(ts: TypeSystem) :
     override fun declarationFor(name: ServiceName): Declaration<Java, ClassName> {
         val pair = typeSystem.findService(name)
         val header = pair?.second
-        check(header != null) { "Unknown service `${name.typeUrl}`." }
+        check(header != null) { "Unknown service `${name.qualifiedName}`." }
         val service = pair.first
         val cls = javaClassName(service.name, accordingTo = header)
         return Declaration(cls, cls.javaFile)

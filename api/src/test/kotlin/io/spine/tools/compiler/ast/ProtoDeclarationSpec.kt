@@ -27,9 +27,13 @@
 package io.spine.tools.compiler.ast
 
 import io.kotest.matchers.shouldBe
+import io.spine.option.EntityOption
+import io.spine.option.IsOption
+import io.spine.tools.compiler.ast.given.Tractor
 import io.spine.tools.compiler.given.StubDeclaration
 import io.spine.tools.compiler.given.copy
 import io.spine.tools.compiler.given.stubDeclaration
+import io.spine.tools.compiler.protobuf.toMessageType
 import kotlin.io.path.Path
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -89,6 +93,41 @@ internal class ProtoDeclarationSpec {
         val updated = decl.withAbsoluteFile(absoluteFile)
 
         (updated === decl) shouldBe true
+    }
+
+    @Test
+    fun `have a qualified name without a leading dot if there is no package`() {
+        val names = listOf<ProtoDeclarationName>(
+            typeName { simpleName = "Global" },
+            serviceName { simpleName = "Global" }
+        )
+        names.forEach { it.qualifiedName shouldBe "Global" }
+    }
+
+    @Test
+    fun `have the same qualified name as its builder`() {
+        val type = typeName {
+            packageName = "acme.example"
+            nestingTypeName.add("Outer")
+            simpleName = "Inner"
+        }
+        val service = serviceName {
+            packageName = "acme.example"
+            simpleName = "Greeter"
+        }
+
+        type.qualifiedName shouldBe "acme.example.Outer.Inner"
+        type.toBuilder().qualifiedName shouldBe type.qualifiedName
+        service.qualifiedName shouldBe "acme.example.Greeter"
+        service.toBuilder().qualifiedName shouldBe service.qualifiedName
+    }
+
+    @Test
+    fun `find an option by its type`() {
+        val type = Tractor.getDescriptor().toMessageType()
+
+        type.findOption<EntityOption>()?.name shouldBe "entity"
+        type.findOption<IsOption>() shouldBe null
     }
 }
 

@@ -35,7 +35,6 @@ import io.spine.option.MaxOption
 import io.spine.option.MinOption
 import io.spine.tools.compiler.ast.Field
 import io.spine.tools.compiler.ast.name
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.type.TypeSystem
 import io.spine.tools.compiler.type.resolve
 import io.spine.tools.compiler.value.OptionValue.Companion.DOUBLE

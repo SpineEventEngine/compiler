@@ -30,7 +30,7 @@ package given.domain;
 
 //
 // This is a "vanilla" Protobuf file, which does not use Spine-specific features like
-// custom options such as `type_url_prefix` or validation constraints.
+// custom options such as `entity` or validation constraints.
 // We also use the "pure" Protobuf Java `protoc` plugin to process these files so that
 // we recreate conditions we have before the Compiler gets into play after `protoc`
 // finishes its work.

@@ -43,16 +43,12 @@ public val TypeNameOrBuilder.isAny: Boolean
 
 /**
  * Obtains a fully qualified name of a `TypeName` or its builder.
+ *
+ * A built `TypeName` has its own property with this name, so this extension serves the builders.
+ * It is also called by the plugins compiled before that property was introduced.
  */
 public val TypeNameOrBuilder.qualifiedName: String
-    get() {
-        val names = buildList<String> {
-            add(packageName)
-            addAll(nestingTypeNameList)
-            add(simpleName)
-        }
-        return names.filter { it.isNotEmpty() }.joinToString(separator = ".")
-    }
+    get() = joinQualifiedName(packageName, nestingTypeNameList, simpleName)
 
 /**
  * Obtains a [MessageType] that corresponds to the message class

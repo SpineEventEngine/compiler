@@ -26,7 +26,6 @@
 
 package io.spine.tools.compiler.test
 
-import io.spine.tools.compiler.ast.qualifiedName
 import io.spine.tools.compiler.render.Renderer
 import io.spine.tools.compiler.render.SourceFileSet
 import io.spine.server.query.Querying

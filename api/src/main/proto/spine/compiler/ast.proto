@@ -30,7 +30,6 @@ package spine.compiler;
 
 import "spine/options.proto";
 
-option (type_url_prefix) = "type.spine.io";
 option java_package = "io.spine.tools.compiler.ast";
 option java_outer_classname = "AstProto";
 option java_multiple_files = true;
@@ -66,14 +65,9 @@ message TypeName {
     // The name of the package.
     string package_name = 3;
 
-    // The prefix of the type's URL.
-    //
-    // A type URL has the following structure: "<type URL prefix>/<package>.<short name>".
-    // For more info, please see the definition of `google.protobuf.Any.type_url`.
-    //
-    // Must not include a trailing slash ("/").
-    //
-    string type_url_prefix = 4 [(pattern).regex = "^.*[^/]$"];
+    // Formerly, the prefix of the type URL.
+    reserved 4;
+    reserved "type_url_prefix";
 }
 
 // A Protobuf message type.
@@ -410,14 +404,9 @@ message ServiceName {
     // The name of the package.
     string package_name = 2;
 
-    // The prefix of the type's URL.
-    //
-    // A type URL has the following structure: "<type URL prefix>/<package>.<short name>".
-    // For more info, see the definition of `google.protobuf.Any.type_url`.
-    //
-    // Must not include a trailing slash ("/").
-    //
-    string type_url_prefix = 3 [(pattern).regex = "^.*[^/]$"];
+    // Formerly, the prefix of the type URL.
+    reserved 3;
+    reserved "type_url_prefix";
 }
 
 // A Protobuf service type.

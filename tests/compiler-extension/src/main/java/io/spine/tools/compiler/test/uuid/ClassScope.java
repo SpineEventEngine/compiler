@@ -58,7 +58,7 @@ final class ClassScope implements NonRepeatingInsertionPoint {
 
     @Override
     public String getLabel() {
-        return format("class_scope:%s", typeName.getTypeUrl());
+        return format("class_scope:%s", typeName.getQualifiedName());
     }
 
     /**
