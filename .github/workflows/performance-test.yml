@@ -23,6 +23,21 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # This step copies the one in `build-on-ubuntu.yml`, a file distributed
+      # by `config`. This workflow belongs to this repository, so the copy is
+      # kept in sync by hand.
+      #
+      # Maven Central blocks the runner addresses that request the most, for
+      # hours. The init script puts Google's mirror of Central ahead of every
+      # repository the build declares, `buildSrc` included; Central stays as
+      # the fallback for what the mirror does not have yet.
+      - name: Read Maven Central through a mirror
+        shell: bash
+        run: |
+          init_d="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+          mkdir -p "$init_d"
+          cp ./config/scripts/central-mirror.init.gradle.kts "$init_d/"
+
       # A timed `Pipeline` run over the `test-env` fixtures. This is a smoke
       # signal, not a performance gate: the task fails only if the run exceeds a
       # coarse hang ceiling (a deadlock/pathology guard), never on normal
