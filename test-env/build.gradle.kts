@@ -61,7 +61,7 @@ tasks.jar {
  * See https://bit.ly/gradle-cond-pub for details.
  */
 tasks.withType<PublishToMavenRepository>().configureEach {
-    onlyIf { false }
+    enabled = false
 }
 
 /**
